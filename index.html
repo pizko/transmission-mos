@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="logo-placeholder.png">
   <title>Ремонт коробок передач в Москве | АКПП, DSG, CVT</title>
-  <meta name="description" content="Ремонт АКПП, DSG, CVT, роботов и механических коробок передач в Москве. Диагностика, ремонт гидроблока, замена масла, гарантия.">
+  <meta name="description" content="Ремонт АКПП, DSG, CVT, роботов и механических коробок передач в Москве. Диагностика, ремонт гидроблока, замена масла. Запишитесь на диагностику.">
   <link rel="canonical" href="https://transmission-mos.ru/">
   <meta property="og:title" content="Ремонт коробок передач в Москве">
   <meta property="og:description" content="Диагностика и ремонт АКПП, DSG, CVT и роботизированных коробок передач. Москва, улица Римского-Корсакова, 3с2.">
@@ -29,6 +29,13 @@
         "image": "https://transmission-mos.ru/banner.jpg",
         "telephone": "+7-995-901-49-07",
         "priceRange": "по результатам диагностики",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+7-995-901-49-07",
+          "contactType": "customer service",
+          "areaServed": "RU",
+          "availableLanguage": "Russian"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "улица Римского-Корсакова, 3с2",
@@ -37,11 +44,14 @@
         },
         "areaServed": "Москва",
         "hasMap": "https://yandex.ru/maps/?text=Москва, улица Римского-Корсакова, 3с2",
+        "sameAs": [
+          "https://yandex.ru/maps/?text=Москва, улица Римского-Корсакова, 3с2"
+        ],
         "makesOffer": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Диагностика АКПП"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ремонт DSG"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ремонт вариаторов CVT"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Замена масла в коробке передач"}}
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://transmission-mos.ru/#service-akpp-diagnostics", "name": "Диагностика АКПП", "areaServed": "Москва", "provider": {"@id": "https://transmission-mos.ru/#business"}}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://transmission-mos.ru/#service-dsg", "name": "Ремонт DSG", "areaServed": "Москва", "provider": {"@id": "https://transmission-mos.ru/#business"}}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://transmission-mos.ru/#service-cvt", "name": "Ремонт вариаторов CVT", "areaServed": "Москва", "provider": {"@id": "https://transmission-mos.ru/#business"}}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://transmission-mos.ru/#service-oil", "name": "Замена масла в коробке передач", "areaServed": "Москва", "provider": {"@id": "https://transmission-mos.ru/#business"}}}
         ]
       },
       {
@@ -50,6 +60,13 @@
         "url": "https://transmission-mos.ru/",
         "name": "АКПП Центр",
         "publisher": {"@id": "https://transmission-mos.ru/#business"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://transmission-mos.ru/#breadcrumbs",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://transmission-mos.ru/"}
+        ]
       },
       {
         "@type": "FAQPage",
@@ -90,6 +107,12 @@
   <noscript><div><img src="https://mc.yandex.ru/watch/104694737" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 
   <header class="site-header">
+    <div class="top-contact-bar">
+      <div class="container d-flex flex-wrap justify-content-between gap-2 py-2">
+        <span><i class="bi bi-geo-alt"></i> Москва, улица Римского-Корсакова, 3с2</span>
+        <a href="tel:+79959014907"><i class="bi bi-telephone"></i> +7 (995) 901-49-07</a>
+      </div>
+    </div>
     <nav class="navbar navbar-expand-lg navbar-dark container py-3">
       <a class="navbar-brand d-flex align-items-center gap-2" href="./">
         <img src="logo-placeholder.png" alt="АКПП Центр">
@@ -151,7 +174,8 @@
     <section id="services">
       <div class="container">
         <div class="section-kicker text-center">Основные направления</div>
-        <h2 class="text-center mb-5">Наши услуги</h2>
+        <h2 class="text-center mb-3">Ремонт коробок передач в Москве — услуги сервиса</h2>
+        <p class="text-secondary text-center mx-auto mb-5" style="max-width: 820px;">Работаем с типовыми симптомами АКПП, DSG, CVT и роботизированных коробок: пинки, пробуксовка, задержка включения передачи, вибрация, перегрев и ошибки по трансмиссии.</p>
         <div class="row g-4">
           <div class="col-md-4">
             <div class="card p-4 h-100">
@@ -226,6 +250,34 @@
       </div>
     </section>
 
+    <section id="process" class="bg-dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="seo-panel h-100">
+              <div class="section-kicker">Как проходит ремонт</div>
+              <h2 class="h3">Сначала диагностика, потом смета</h2>
+              <p>Мы не начинаем ремонт коробки передач с догадок. Сначала проверяем ошибки, поведение автомобиля на ходу, состояние масла, работу гидроблока и признаки износа механической части.</p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="seo-panel h-100">
+              <div class="section-kicker">Типичные поломки</div>
+              <h2 class="h3">Пинки, задержки, пробуксовка</h2>
+              <p>Причина может быть в гидроблоке, соленоидах, сцеплениях DSG, гидротрансформаторе, ремне вариатора, перегреве или загрязненном масле. Точную причину определяет диагностика.</p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="seo-panel h-100">
+              <div class="section-kicker">Гарантии</div>
+              <h2 class="h3">Условия обсуждаем до ремонта</h2>
+              <p>Перед работами согласовываем состав ремонта и стоимость. Гарантийные условия зависят от типа коробки, объема ремонта и установленных деталей, поэтому фиксируются после дефектовки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="repairs" class="repairs-section">
       <div class="container">
         <div class="section-kicker text-center">Типы коробок</div>
@@ -239,6 +291,27 @@
           <div class="col-md-4 col-lg-3"><div class="repair-card"><i class="bi bi-gear"></i><h3>Ремонт AISIN</h3></div></div>
           <div class="col-md-4 col-lg-3"><div class="repair-card"><i class="bi bi-gear"></i><h3>Ремонт Powershift</h3></div></div>
           <div class="col-md-4 col-lg-3"><div class="repair-card"><i class="bi bi-gear"></i><h3>Ремонт S-tronic</h3></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-block">
+      <div class="container">
+        <div class="section-kicker text-center">Вопросы перед ремонтом</div>
+        <h2 class="text-center mb-5">FAQ по ремонту коробок передач</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h3 class="h5">Можно ли понять стоимость ремонта без диагностики?</h3>
+            <p>Точную стоимость называют после диагностики: важны ошибки, состояние масла, гидроблока, гидротрансформатора и механической части.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h5">Какие коробки передач ремонтируете?</h3>
+            <p>Ремонтируем АКПП, DSG, CVT, роботизированные и механические коробки передач разных марок автомобилей.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h5">Когда нужно ехать на диагностику АКПП?</h3>
+            <p>При пинках, задержках включения D/R, вибрациях, пробуксовке, перегреве, ошибках коробки или потемневшем масле лучше приехать на диагностику сразу.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -294,7 +367,20 @@
 
   <footer>
     <div class="container">
-      <p class="mb-0">© 2026 АКПП Центр. Ремонт коробок передач в Москве.</p>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">АКПП Центр</div>
+          <p class="mb-0">© 2026 АКПП Центр. Ремонт коробок передач в Москве.</p>
+        </div>
+        <div>
+          <div class="footer-title">Адрес</div>
+          <p class="mb-0">Москва, улица Римского-Корсакова, 3с2</p>
+        </div>
+        <div>
+          <div class="footer-title">Телефон</div>
+          <p class="mb-0"><a href="tel:+79959014907">+7 (995) 901-49-07</a></p>
+        </div>
+      </div>
     </div>
   </footer>
 

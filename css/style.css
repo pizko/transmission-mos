@@ -9,14 +9,21 @@
 }
 
 body {
+  min-height: 100vh;
   background-color: var(--bg);
   color: var(--text);
   font-family: 'Montserrat', sans-serif;
   scroll-behavior: smooth;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
   color: inherit;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 /* --- ШАПКА --- */
@@ -31,6 +38,19 @@ header {
   z-index: 50;
   background: rgba(12, 12, 12, 0.92);
   backdrop-filter: blur(14px);
+}
+
+.top-contact-bar {
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: #090909;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.top-contact-bar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
 }
 
 /* --- ЛОГОТИП --- */
@@ -277,11 +297,31 @@ section {
 
 /* --- ФУТЕР --- */
 footer {
+  margin-top: auto;
   background-color: var(--card);
   padding: 40px 0;
   color: var(--muted);
-  text-align: center;
   border-top: 1px solid #222;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, .8fr));
+  gap: 22px;
+  align-items: start;
+  text-align: left;
+}
+
+.footer-grid a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.footer-title {
+  color: #fff;
+  font-weight: 900;
+  margin-bottom: 10px;
 }
 
 /* --- КАРТОЧКИ РЕМОНТА --- */
@@ -423,6 +463,24 @@ footer {
   margin-bottom: 10px;
 }
 
+.seo-panel {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 30px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(225,29,72,.18), transparent 30%),
+    linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+}
+
+.seo-panel p,
+.faq-block p {
+  color: var(--muted);
+}
+
+.faq-block {
+  border-top: 1px solid var(--line);
+}
+
 .blog-card {
   position: relative;
   min-height: 290px;
@@ -527,6 +585,11 @@ footer {
   }
 
   .trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-contact-bar .container,
+  .footer-grid {
     grid-template-columns: 1fr;
   }
 

@@ -37,7 +37,13 @@ usort($images, static fn($a, $b) => $b['mtime'] <=> $a['mtime']);
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header>
+  <header class="site-header">
+    <div class="top-contact-bar">
+      <div class="container d-flex flex-wrap justify-content-between gap-2 py-2">
+        <span><i class="bi bi-geo-alt"></i> Москва, улица Римского-Корсакова, 3с2</span>
+        <a href="tel:+79959014907"><i class="bi bi-telephone"></i> +7 (995) 901-49-07</a>
+      </div>
+    </div>
     <nav class="navbar navbar-expand-lg navbar-dark container py-3">
       <a class="navbar-brand" href="/">
         <img src="/logo-placeholder.png" alt="АКПП Центр">
@@ -78,6 +84,25 @@ usort($images, static fn($a, $b) => $b['mtime'] <=> $a['mtime']);
       <?php endif; ?>
     </section>
   </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">АКПП Центр</div>
+          <p class="mb-0">© 2026 АКПП Центр. Галерея работ сервиса.</p>
+        </div>
+        <div>
+          <div class="footer-title">Адрес</div>
+          <p class="mb-0">Москва, улица Римского-Корсакова, 3с2</p>
+        </div>
+        <div>
+          <div class="footer-title">Телефон</div>
+          <p class="mb-0"><a href="tel:+79959014907">+7 (995) 901-49-07</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
