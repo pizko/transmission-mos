@@ -95,9 +95,7 @@ header {
   align-items: center;
 }
 
-.hero-video .carousel,
-.hero-video .carousel-inner,
-.hero-video .carousel-item {
+.hero-media {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -423,6 +421,77 @@ footer {
   font-size: 3rem;
   color: var(--accent);
   margin-bottom: 10px;
+}
+
+.blog-card {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,.1);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(225, 29, 72, .28), transparent 34%),
+    linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  box-shadow: 0 24px 70px rgba(0,0,0,.28);
+}
+
+.blog-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -45% 30%;
+  height: 150px;
+  background: rgba(255, 176, 0, .16);
+  filter: blur(38px);
+  transform: rotate(-12deg);
+}
+
+.blog-card .card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 290px;
+  flex-direction: column;
+}
+
+.blog-card h3 {
+  font-weight: 900;
+  letter-spacing: -.03em;
+}
+
+.blog-card p {
+  color: #d8d8d8;
+}
+
+.blog-badge {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 18px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255,176,0,.14);
+  color: var(--accent-2);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.article-hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(225,29,72,.32), transparent 30%),
+    radial-gradient(circle at 86% 10%, rgba(255,176,0,.16), transparent 26%),
+    linear-gradient(135deg, #111, #070707);
+}
+
+.article-body {
+  max-width: 860px;
+  margin: 0 auto;
+  color: #dedede;
+}
+
+.article-body p {
+  font-size: 1.08rem;
+  line-height: 1.8;
 }
 
 @media (max-width: 991px) {

@@ -33,7 +33,7 @@
     if (submit) submit.disabled = true;
     setStatus("Отправляем заявку...", false);
 
-    fetch("/send.php", {
+    fetch("send.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)

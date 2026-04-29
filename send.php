@@ -18,11 +18,6 @@ if (!is_array($data)) {
     exit;
 }
 
-$configPath = __DIR__ . '/config.php';
-$config = is_file($configPath) ? require $configPath : [];
-
-$token = (string)($config['telegram_bot_token'] ?? getenv('TELEGRAM_BOT_TOKEN') ?: '');
-$chatId = (string)($config['telegram_chat_id'] ?? getenv('TELEGRAM_CHAT_ID') ?: '');
 $fields = is_array($data['fields'] ?? null) ? $data['fields'] : [];
 
 $name = trim((string)($fields['name'] ?? ''));
@@ -37,70 +32,31 @@ if ($phone === '') {
     exit;
 }
 
-if ($token === '' || $chatId === '') {
-    http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'telegram_not_configured'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
+$to = 'dsgakpp-msk@yandex.ru';
+$subject = 'transmission-remont: новая заявка';
 
-$text = "Новая заявка с сайта transmission-mos.ru\n\n";
-$text .= "Имя: " . ($name !== '' ? $name : 'не указано') . "\n";
-$text .= "Телефон: " . $phone . "\n";
-$text .= "Сообщение: " . ($message !== '' ? $message : '-') . "\n\n";
-$text .= "Страница: " . ($title !== '' ? $title : '-') . "\n";
-$text .= "URL: " . ($page !== '' ? $page : '-');
+$body = "Новая заявка с сайта transmission-remont\n\n";
+$body .= "Имя: " . ($name !== '' ? $name : 'не указано') . "\n";
+$body .= "Телефон: " . $phone . "\n";
+$body .= "Сообщение: " . ($message !== '' ? $message : '-') . "\n\n";
+$body .= "Страница: " . ($title !== '' ? $title : '-') . "\n";
+$body .= "URL: " . ($page !== '' ? $page : '-') . "\n";
+$body .= "Дата: " . date('Y-m-d H:i:s') . "\n";
 
-$payload = json_encode([
-    'chat_id' => $chatId,
-    'text' => $text,
-    'disable_web_page_preview' => true,
-], JSON_UNESCAPED_UNICODE);
+$headers = [
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'From: transmission-remont <no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'transmission-mos.ru') . '>',
+    'Reply-To: ' . $to,
+];
 
-$url = 'https://api.telegram.org/bot' . $token . '/sendMessage';
-$response = false;
-$error = '';
-$status = 0;
+$sent = function_exists('mail') && mail($to, $subject, $body, implode("\r\n", $headers));
 
-if (function_exists('curl_init')) {
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-        CURLOPT_POSTFIELDS => $payload,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT => 10,
-        CURLOPT_TIMEOUT => 20,
-    ]);
-
-    $response = curl_exec($ch);
-    $error = curl_error($ch);
-    $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
-} else {
-    $context = stream_context_create([
-        'http' => [
-            'method' => 'POST',
-            'header' => "Content-Type: application/json\r\n",
-            'content' => $payload,
-            'timeout' => 20,
-        ],
-    ]);
-    $response = @file_get_contents($url, false, $context);
-    if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
-        $status = (int)$m[1];
-    }
-    if ($response === false) {
-        $error = 'http_request_failed';
-    }
-}
-
-if ($response === false || $status < 200 || $status >= 300) {
+if (!$sent) {
     http_response_code(502);
     echo json_encode([
         'ok' => false,
-        'error' => 'telegram_failed',
-        'status' => $status,
-        'details' => $error,
+        'error' => 'mail_failed',
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
