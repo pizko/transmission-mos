@@ -1,23 +1,15 @@
-# transmission-mos.ru
+# transmission-mos.ru — одностраничник
 
-Static/PHP site for transmission repair service in Moscow.
+Статический одностраничный сайт сервиса ремонта АКПП.
 
-## Deploy
+- Контакты: `+7 (495) 128-50-55`
+- Адрес: Москва, посёлок завода Мосрентген, Институтский проезд, 6
+- Форма: `send.php` (JSON POST)
 
-Upload the repository contents to the hosting document root.
+Локально:
 
-For form submissions, create `config.php` near `send.php`:
-
-```php
-<?php
-return [
-    'telegram_bot_token' => 'YOUR_TOKEN',
-    'telegram_chat_id' => 'YOUR_CHAT_ID',
-];
+```bash
+python3 -m http.server 8080
 ```
 
-`config.php` is ignored by Git to avoid publishing secrets.
-
-## Gallery
-
-Upload images to `/photo`. The `/gallery` page reads this folder automatically.
+GitHub Pages публикует корень репозитория (`main`).

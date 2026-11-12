@@ -1,5 +1,0 @@
-<?php
-return [
-    'telegram_bot_token' => 'PASTE_TELEGRAM_BOT_TOKEN_HERE',
-    'telegram_chat_id' => 'PASTE_TELEGRAM_CHAT_ID_HERE',
-];

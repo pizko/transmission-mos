@@ -1,20 +1,2 @@
-# robots.txt for transmission-mos.ru
 User-agent: *
 Allow: /
-
-# Block technical dirs (precaution for static hosting)
-Disallow: /cgi-bin/
-Disallow: /tmp/
-Disallow: /admin/
-
-# Yandex: ignore tracking parameters on all URLs
-Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&ymclid&gclid&fbclid&openstat /
-
-# Crawl rate hint (Google ignores this, Yandex/others may honor)
-Crawl-delay: 1
-
-# Yandex main mirror
-Host: transmission-mos.ru
-
-# Sitemap location
-Sitemap: https://transmission-mos.ru/sitemap.php
