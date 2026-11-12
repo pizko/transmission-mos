@@ -40,8 +40,8 @@ usort($images, static fn($a, $b) => $b['mtime'] <=> $a['mtime']);
   <header class="site-header">
     <div class="top-contact-bar">
       <div class="container d-flex flex-wrap justify-content-between gap-2 py-2">
-        <span><i class="bi bi-geo-alt"></i> Москва, улица Римского-Корсакова, 3с2</span>
-        <a href="tel:+79959014907"><i class="bi bi-telephone"></i> +7 (995) 901-49-07</a>
+        <span><i class="bi bi-geo-alt"></i> Москва, посёлок завода Мосрентген, Институтский проезд, 6</span>
+        <a href="tel:+74951285055"><i class="bi bi-telephone"></i> +7 (495) 128-50-55</a>
       </div>
     </div>
     <nav class="navbar navbar-expand-lg navbar-dark container py-3">
@@ -94,11 +94,11 @@ usort($images, static fn($a, $b) => $b['mtime'] <=> $a['mtime']);
         </div>
         <div>
           <div class="footer-title">Адрес</div>
-          <p class="mb-0">Москва, улица Римского-Корсакова, 3с2</p>
+          <p class="mb-0">Москва, посёлок завода Мосрентген, Институтский проезд, 6</p>
         </div>
         <div>
           <div class="footer-title">Телефон</div>
-          <p class="mb-0"><a href="tel:+79959014907">+7 (995) 901-49-07</a></p>
+          <p class="mb-0"><a href="tel:+74951285055">+7 (495) 128-50-55</a></p>
         </div>
       </div>
     </div>

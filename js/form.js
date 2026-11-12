@@ -54,7 +54,7 @@
         }
       })
       .catch(function () {
-        setStatus("Не получилось отправить заявку. Позвоните нам: +7 (995) 901-49-07.", true);
+        setStatus("Не получилось отправить заявку. Позвоните нам: +7 (495) 128-50-55.", true);
       })
       .finally(function () {
         if (submit) submit.disabled = false;
