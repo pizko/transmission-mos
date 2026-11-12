@@ -1,3 +1,6 @@
 .DS_Store
 *.bak-*
 config.php
+_qa/
+assets/images/gallery/src-*.jpg
+assets/video/IMG_2854.MOV
